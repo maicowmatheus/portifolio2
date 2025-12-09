@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Orçamento | MB Design House</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --primary-red: #e24545; }
+
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: "Outfit", sans-serif;
+        }
+
+        /* NAV --------------------------------------------*/
+        nav {
+            width: 100%;
+            padding: 18px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(12px);
+            z-index: 999;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        nav a:hover { color: var(--primary-red); }
+
+        .cta-nav {
+            padding: 8px 16px;
+            border: 2px solid var(--primary-red);
+            border-radius: 8px;
+        }
+
+        /* SECTION --------------------------------------------*/
+        .section {
+            padding: 130px 0 80px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            font-weight: 900;
+        }
+
+        .calc-ia-box {
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 18px 45px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .calc-group { margin-bottom: 22px; }
+
+        .calc-group label {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: #1c1c1c;
+            color: #eee;
+            font-size: 1rem;
+        }
+
+        select:focus { border-color: var(--primary-red); }
+
+        button, .btn-outline {
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            font-weight: 700;
+            border: 2px solid var(--primary-red);
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        button:hover, .btn-outline:hover {
+            background: var(--primary-red);
+        }
+
+        /* RESULTADO --------------------------------------------*/
+        .resultado-ia {
+            background: #181818;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 14px;
+            border-left: 5px solid var(--primary-red);
+            display: none;
+        }
+
+        /* CARDS PREMIUM --------------------------------------------*/
+        .card-premium {
+            background: linear-gradient(145deg, #111, #191919);
+            padding: 24px;
+            border-radius: 18px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .card-premium:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 0 22px rgba(226, 69, 69, 0.4);
+            border-color: var(--primary-red);
+        }
+
+        .card-premium h3 {
+            color: var(--primary-red);
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .card-premium p {
+            color: #ccc;
+            margin: 8px 0;
+        }
+
+        .card-price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-top: 8px;
+            color: #fff;
+        }
+
+        /* ANIMAÇÃO ENTRADA */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .aviso {
+            margin-top: 20px;
+            opacity: .6;
+            font-size: .9rem;
+        }
+
+        /* RESPONSIVO --------------------------------------------*/
+        @media (max-width: 480px) {
+            nav ul { gap: 12px; }
+            nav a { font-size: .85rem; }
+            .section-header h2 { font-size: 1.8rem; }
+            .calc-ia-box { padding: 22px; }
+            button, .btn-outline { font-size: .92rem; }
+            .card-premium { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#calculadora-ia">Calculadora</a></li>
+        <li><a href="index.html#contato" class="cta-nav">Contato</a></li>
+    </ul>
+</nav>
+
+<section id="calculadora-ia" class="section">
+    <div class="container">
+
+        <div class="section-header">
+            <h2>Calculadora de Orçamento</h2>
+            <p style="color:#777;">A IA identifica automaticamente o pacote ideal para seu negócio.</p>
+        </div>
+
+        <div class="calc-ia-box">
+
+            <!-- OBJETIVO -->
+            <div class="calc-group">
+                <label>1. Qual seu principal objetivo?</label>
+                <select id="goal" onchange="verificarSite()">
+                    <option value="0">Selecione...</option>
+                    <option value="branding">Branding / Identidade Visual</option>
+                    <option value="social">Aumentar presença digital</option>
+                    <option value="site">Ter um site profissional</option>
+                    <option value="autoridade">Autoridade e posicionamento</option>
+                </select>
+            </div>
+
+            <!-- ESTÁGIO -->
+            <div class="calc-group" id="grupo-estagio">
+                <label>2. Em qual estágio está seu negócio?</label>
+                <select id="stage">
+                    <option value="0">Selecione...</option>
+                    <option value="1">Começando agora</option>
+                    <option value="2">Em crescimento</option>
+                    <option value="3">Consolidado</option>
+                    <option value="4">Escalando agressivamente</option>
+                </select>
+            </div>
+
+            <!-- URGÊNCIA -->
+            <div class="calc-group" id="grupo-urgencia">
+                <label>3. Qual sua urgência?</label>
+                <select id="time">
+                    <option value="0">Selecione...</option>
+                    <option value="rapido">Curto prazo (rápido)</option>
+                    <option value="medio">Médio prazo</option>
+                    <option value="longo">Longo prazo</option>
+                </select>
+            </div>
+
+            <!-- ORÇAMENTO NORMAL -->
+            <div class="calc-group" id="grupo-orcamento">
+                <label>4. Qual seu orçamento aproximado?</label>
+                <select id="budget">
+                    <option value="0">Selecione...</option>
+                    <option value="800">Até R$ 800</option>
+                    <option value="1500">Até R$ 1.500</option>
+                    <option value="3000">Até R$ 3.000</option>
+                    <option value="7000">Acima de R$ 4.000</option>
+                </select>
+            </div>
+
+            <!-- ORÇAMENTO ESPECÍFICO PARA SITES -->
+            <div class="calc-group" id="grupo-site-orcamento" style="display:none;">
+                <label>Qual o valor aproximado do seu orçamento para o site?</label>
+                <select id="siteBudget">
+                    <option value="0">Selecione...</option>
+                    <option value="1200">Até R$ 1.200</option>
+                    <option value="2200">Até R$ 2.200</option>
+                    <option value="3500">Até R$ 3.500</option>
+                    <option value="4500">Acima de R$ 4.500</option>
+                </select>
+            </div>
+
+            <button onclick="gerarRecomendacaoIA()">Ver recomendação</button>
+
+            <div id="resultado-ia" class="resultado-ia"></div>
+
+            <a id="btn-whatsapp-ia" class="btn-outline" target="_blank" style="display:none;">
+                Enviar pelo WhatsApp
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<script>
+
+/* MOSTRA/ESCONDE PERGUNTAS DEPENDENDO DO OBJETIVO */
+function verificarSite() {
+    let goal = document.getElementById("goal").value;
+
+    let grupoEstagio = document.getElementById("grupo-estagio");
+    let urg = document.getElementById("grupo-urgencia");
+    let orc = document.getElementById("grupo-orcamento");
+    let siteBudget = document.getElementById("grupo-site-orcamento");
+
+    if (goal === "site") {
+        grupoEstagio.style.display = "none";
+        urg.style.display = "none";
+        orc.style.display = "none";
+        siteBudget.style.display = "block";
+    } else {
+        grupoEstagio.style.display = "block";
+        urg.style.display = "block";
+        orc.style.display = "block";
+        siteBudget.style.display = "none";
+    }
+
+    // limpa resultado ao trocar objetivo
+    document.getElementById("resultado-ia").style.display = "none";
+    document.getElementById("btn-whatsapp-ia").style.display = "none";
+}
+
+
+/* INTELIGÊNCIA DA CALCULADORA */
+function gerarRecomendacaoIA() {
+
+    let goal = document.getElementById("goal").value;
+    let resultado = document.getElementById("resultado-ia");
+    resultado.style.display = "block";
+
+    // ⭐ RECOMENDAÇÃO PARA SITE
+    if (goal === "site") {
+
+        let siteBudget = parseInt(document.getElementById("siteBudget").value);
+
+        let pacote = "";
+        let desc = "";
+        let preco = 0;
+
+        if (siteBudget === 1200) {
+            pacote = "Landing Page Essencial";
+            desc = "Ideal para quem busca presença digital imediata com foco em conversão.";
+            preco = 1200;
+        }
+        else if (siteBudget === 2200) {
+            pacote = "Site Institucional Profissional";
+            desc = "Perfeito para empresas que desejam apresentar serviços com credibilidade.";
+            preco = 2200;
+        }
+        else if (siteBudget === 3500) {
+            pacote = "Site Completo Premium";
+            desc = "Para marcas que querem destacar profissionalismo e estrutura completa.";
+            preco = 3500;
+        }
+        else if (siteBudget === 4500) {
+            pacote = "Site Avançado + SEO";
+            desc = "Para negócios que buscam autoridade, performance e ranqueamento no Google.";
+            preco = 4500;
+        }
+
+        resultado.innerHTML = `
+            <div class="card-premium">
+                <h3>${pacote}</h3>
+                <p>${desc}</p>
+                <p class="card-price">💰 R$ ${preco}</p>
+            </div>
+
+            <p class="aviso">
+                Os valores apresentados são estimativas e podem variar conforme as características e necessidades específicas do projeto.
+            </p>
+        `;
+
+        let mensagem = encodeURIComponent(`
+Olá! Gostaria de saber mais sobre o pacote *${pacote}*.
+
+Investimento estimado: R$ ${preco}
+${desc}
+
+Os valores apresentados são estimativas e podem variar conforme as características e necessidades específicas do projeto.
+        `);
+
+        let btn = document.getElementById("btn-whatsapp-ia");
+        btn.href = "https://wa.me/5519982151854?text=" + mensagem;
+        btn.style.display = "block";
+
+        return;
+    }
+
+
+    // ⭐ RECOMENDAÇÃO PARA OUTROS TIPOS DE SERVIÇO
+    let stage = parseInt(document.getElementById("stage").value);
+    let budget = parseInt(document.getElementById("budget").value);
+
+    let pacote = "";
+    let descricao = "";
+
+    if (stage === 1 || budget <= 800) {
+        pacote = "Pacote Start";
+        descricao = "Para quem está iniciando e deseja posicionamento rápido.";
+    }
+    else if (stage === 2 || goal === "social" || budget <= 1500) {
+        pacote = "Pacote Profissional";
+        descricao = "Para quem quer crescer e ampliar presença digital.";
+    }
+    else if (stage === 3 || goal === "branding" || budget <= 3000) {
+        pacote = "Pacote Premium";
+        descricao = "Para marcas que buscam autoridade e impacto.";
+    }
+    else {
+        pacote = "Pacote Alta Performance";
+        descricao = "Para negócios que querem forte posicionamento e escala.";
+    }
+
+    resultado.innerHTML = `
+        <div class="card-premium">
+            <h3>${pacote}</h3>
+            <p>${descricao}</p>
+            <p class="card-price">💰 R$ ${budget}</p>
+        </div>
+
+        <p class="aviso">
+            Os valores apresentados são estimativas e podem variar conforme as características e necessidades específicas do projeto.
+        </p>
+    `;
+
+    let msg = encodeURIComponent(`
+Olá! A IA recomendou o pacote *${pacote}*.
+
+Investimento estimado: R$ ${budget}
+${descricao}
+
+Os valores apresentados são estimativas e podem variar conforme as características e necessidades específicas do projeto.
+    `);
+
+    let btn = document.getElementById("btn-whatsapp-ia");
+    btn.href = "https://wa.me/5519982151854?text=" + msg;
+    btn.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

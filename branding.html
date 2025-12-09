@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branding Premium | MB Design House</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* HERO PREMIUM */
+        .hero-branding {
+            width: 100%;
+            height: 80vh;
+            background: url('Branding/hero-bg.jpg') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-branding::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            animation: fadeUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            opacity: 0.85;
+        }
+
+
+        /* MOCKUPS GRANDES */
+        .mockup-showcase {
+            margin-top: 120px;
+        }
+
+        .mockup-item {
+            width: 100%;
+            margin: 60px 0;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.25);
+            transition: 0.4s ease;
+        }
+
+        .mockup-item:hover {
+            transform: scale(1.02);
+        }
+
+        .mockup-item img {
+            width: 100%;
+            display: block;
+        }
+
+        /* TÍTULOS DAS SEÇÕES */
+        .section-header h2 {
+            font-size: 2.7rem;
+            font-weight: 900;
+        }
+
+        /* GALERIA PREMIUM */
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .premium-card {
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111;
+            padding: 0;
+            transition: 0.4s ease;
+            box-shadow: 0px 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .premium-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .premium-info {
+            padding: 25px;
+            color: #eee;
+        }
+
+        .premium-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .premium-info p {
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="background-noise"></div>
+
+<!-- NAV -->
+<nav class="glass-nav">
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="Logo/logo horizontal & vertical-01.png" alt="MB Design House" class="main-logo">
+        </a>
+    </div>
+    <ul class="menu">
+        <li><a href="index.html">Voltar para Home</a></li>
+        <li><a href="index.html#contato" class="cta-nav">Pedir Orçamento</a></li>
+    </ul>
+</nav>
+
+<!-- HERO ANIMADO -->
+<section class="hero-branding">
+    <div class="hero-content">
+        <h1 class="hero-title">Branding de Alto Nível</h1>
+        <p class="hero-sub">Identidades visuais que posicionam negócios como marcas premium.</p>
+    </div>
+</section>
+
+
+
+<section class="section">
+
+    <div class="container mockup-showcase" data-aos="fade-up">
+        <div class="section-header">
+            <h2>Mockups Premium</h2>
+            <p style="color:#777; max-width:600px;">
+                Visualizações reais de marcas aplicadas com elegância, presença e força.
+            </p>
+        </div>
+
+        <div class="mockup-item" data-aos="fade-up">
+            <img src="Branding/mockup1.jpg" alt="Mockup Premium 1">
+        </div>
+
+        <div class="mockup-item" data-aos="fade-up">
+            <img src="Branding/mockup2.jpg" alt="Mockup Premium 2">
+        </div>
+
+        <div class="mockup-item" data-aos="fade-up">
+            <img src="Branding/mockup3.jpg" alt="Mockup Premium 3">
+        </div>
+    </div>
+
+</section>
+
+
+<!-- GALERIA DE LOGOS PREMIUM -->
+<section class="section">
+    <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+            <h2>Identidades Visuais por Nicho</h2>
+            <p style="color:#777; max-width:600px;">Criações exclusivas e construídas com propósito.</p>
+        </div>
+
+        <div class="premium-grid">
+
+            <div class="premium-card" data-aos="fade-up">
+                <img src="Branding/estetica1.png">
+                <div class="premium-info">
+                    <h3>Saúde & Estética</h3>
+                    <p>Marca refinada, feminina e memorável.</p>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up">
+                <img src="Branding/food1.png">
+                <div class="premium-info">
+                    <h3>Gastronomia</h3>
+                    <p>Design apetitoso, forte e com personalidade.</p>
+                </div>
+            </div>
+
+            <div class="premium-card" data-aos="fade-up">
+                <img src="Branding/tech1.png">
+                <div class="premium-info">
+                    <h3>Tech & Corporativo</h3>
+                    <p>Minimalismo premium com presença digital.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+<div style="text-align:center; margin:80px 0;">
+    <a href="index.html" class="btn-outline">Voltar para Início</a>
+</div>
+
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 MB Design House. Todos os direitos reservados.</p>
+        <div class="socials">
+            <a href="https://www.instagram.com/mb_design_house/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+</footer>
+
+
+<a href="https://wa.me/5519982151854" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip-text">Orçamento Rápido</span>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
